@@ -1,0 +1,20 @@
+services:
+  products-service:
+    build: ./products-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_PORT=8080
+      - INTERNAL_API_KEY=super-secret-key
+      - SPRING_PROFILES_ACTIVE=docker
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - INTERNAL_API_KEY=super-secret-key
+      - PRODUCTS_BASE_URL=http://products-service:8080
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - products-service
